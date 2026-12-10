@@ -1,0 +1,79 @@
+{
+  "summary": {
+    "records": 731,
+    "test_days": 92,
+    "selected_model": "Calendar + lag ridge (alpha=10)",
+    "test": {
+      "mae": 965.06,
+      "rmse": 1369.84,
+      "wape_pct": 18.68
+    }
+  },
+  "validation": {
+    "Seasonal naive (7 days)": {
+      "mae": 801.99,
+      "rmse": 1115.15,
+      "wape_pct": 11.59
+    },
+    "Trailing 7-day mean": {
+      "mae": 699.98,
+      "rmse": 922.7,
+      "wape_pct": 10.11
+    },
+    "Calendar + lag ridge (alpha=1)": {
+      "mae": 698.04,
+      "rmse": 906.0,
+      "wape_pct": 10.09
+    },
+    "Calendar + lag ridge (alpha=10)": {
+      "mae": 693.51,
+      "rmse": 901.13,
+      "wape_pct": 10.02
+    },
+    "Calendar + lag ridge (alpha=100)": {
+      "mae": 715.63,
+      "rmse": 906.54,
+      "wape_pct": 10.34
+    }
+  },
+  "test_metrics": {
+    "Seasonal naive (7 days)": {
+      "mae": 1457.59,
+      "rmse": 2047.17,
+      "wape_pct": 28.22
+    },
+    "Trailing 7-day mean": {
+      "mae": 1043.14,
+      "rmse": 1517.93,
+      "wape_pct": 20.19
+    },
+    "Calendar + lag ridge (alpha=10)": {
+      "mae": 965.06,
+      "rmse": 1369.84,
+      "wape_pct": 18.68
+    }
+  },
+  "splits": {
+    "train": "2011-01-08 to 2012-06-30",
+    "validation": "2012-07-01 to 2012-09-30",
+    "test": "2012-10-01 to 2012-12-31"
+  },
+  "protocol": "One day ahead, with previous observed days available. Model choice uses validation MAE only. Selected ridge refit on train+validation; test used once for reporting.",
+  "excluded_features": [
+    "casual",
+    "registered",
+    "same-day observed weather"
+  ],
+  "limitations": [
+    "Calendar and demand history only; no weather forecasts.",
+    "Daily rentals are service demand, not simultaneous fleet occupancy.",
+    "No claim of measured operational savings."
+  ],
+  "source": "Fanaee-T, H. (2013). Bike Sharing. UCI. DOI: 10.24432/C5W894. CC BY 4.0.",
+  "checks": {
+    "no_missing": true,
+    "unique_dates": true,
+    "component_counts_match": true,
+    "chronological_disjoint_splits": true
+  }
+}
